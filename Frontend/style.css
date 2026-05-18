@@ -1,0 +1,545 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+/* =========================
+BACKGROUND
+========================= */
+
+body{
+
+min-height:100vh;
+
+background:linear-gradient(135deg,#b5d795,#a7f0a7,#cce68b);
+
+color:#1f2d2a;
+
+overflow-x:hidden;
+
+position:relative;
+
+}
+
+/* floating agriculture icons */
+
+
+body::after{
+
+content:"🌿 🌾 🍃 🌱 🚜 🌿 🌾 🍃";
+
+position:absolute;
+
+font-size:80px;
+
+opacity:0.09;
+
+bottom:0;
+
+right:0;
+
+width:100%;
+
+animation:floatIconsReverse 40s linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes floatIcons{
+
+0%{transform:translateX(-300px);}
+100%{transform:translateX(2500px);}
+
+}
+
+@keyframes floatIconsReverse{
+
+0%{transform:translateX(300px);}
+100%{transform:translateX(-2500px);}
+
+}
+
+/* =========================
+CENTER PAGE
+========================= */
+
+.center-page{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:100vh;
+
+}
+
+/* =========================
+CARD
+========================= */
+
+.main-card{
+
+width:430px;
+
+padding:45px;
+
+border-radius:18px;
+
+background:white;
+
+box-shadow:0 15px 35px rgba(0,0,0,0.08);
+
+text-align:center;
+
+z-index:2;
+
+}
+
+/* =========================
+ICON
+========================= */
+
+.icon{
+
+width:80px;
+height:80px;
+
+background:linear-gradient(135deg,#2ecc71,#27ae60);
+
+border-radius:18px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+margin:auto;
+margin-bottom:20px;
+
+font-size:34px;
+color:white;
+
+}
+
+/* =========================
+TEXT
+========================= */
+
+h1{
+
+font-size:28px;
+
+margin-bottom:10px;
+
+color:#1d4f3a;
+
+}
+
+.subtitle{
+
+color:#6b7a74;
+
+margin-bottom:30px;
+
+}
+
+/* =========================
+INPUT
+========================= */
+
+input{
+
+width:100%;
+
+padding:14px;
+
+margin-top:12px;
+
+border:1px solid #d4e9d4;
+
+border-radius:10px;
+
+background:#f8fff8;
+
+}
+
+/* =========================
+BUTTON
+========================= */
+
+.main-btn{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+background:linear-gradient(135deg,#29b664,#27ae60);
+
+color:white;
+
+font-size:16px;
+
+margin-top:14px;
+
+cursor:pointer;
+
+}
+
+.main-btn:hover{
+
+background:linear-gradient(135deg,#25a259,#1e8449);
+
+}
+
+/* =========================
+SIDEBAR
+========================= */
+
+.sidebar{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:230px;
+
+height:100%;
+
+background:#1e8449;
+
+color:white;
+
+padding:25px;
+
+box-shadow:5px 0 20px rgba(0,0,0,0.1);
+
+}
+
+.sidebar h2{
+
+margin-bottom:25px;
+
+}
+
+.sidebar ul{
+
+list-style:none;
+
+}
+
+.sidebar ul li{
+
+padding:12px;
+
+margin-bottom:10px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+transition:0.2s;
+
+}
+
+.sidebar ul li:hover{
+
+background:rgba(255,255,255,0.15);
+
+}
+
+/* =========================
+MAIN CONTENT
+========================= */
+
+.dashboard-content{
+
+margin-left:250px;
+
+padding:30px;
+
+}
+
+/* =========================
+ADMIN GRID
+========================= */
+
+.admin-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+gap:25px;
+
+margin-top:20px;
+
+}
+
+/* =========================
+CARD
+========================= */
+
+.admin-card{
+
+background:white;
+
+padding:15px;
+
+border-radius:15px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+transition:0.3s;
+
+}
+
+.admin-card:hover{
+
+transform:translateY(-5px);
+
+}
+
+/* =========================
+IMAGE BOX
+========================= */
+
+.image-box{
+
+width:100%;
+
+aspect-ratio:4/3;
+
+border-radius:10px;
+
+overflow:hidden;
+
+margin-bottom:10px;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+background:#f5f5f5;
+
+cursor:pointer;
+
+}
+
+/* =========================
+IMAGE
+========================= */
+
+.image-box img{
+
+max-width:100%;
+max-height:100%;
+
+object-fit:contain;
+
+}
+
+/* =========================
+STATUS
+========================= */
+
+.status{
+
+margin-top:5px;
+
+font-size:14px;
+
+color:#555;
+
+}
+
+/* =========================
+BUTTON GROUP
+========================= */
+
+.button-group{
+
+display:flex;
+
+gap:10px;
+
+margin-top:10px;
+
+}
+
+.approve-btn{
+
+flex:1;
+
+background:#2ecc71;
+
+border:none;
+
+padding:10px;
+
+color:white;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+.reject-btn{
+
+flex:1;
+
+background:#e74c3c;
+
+border:none;
+
+padding:10px;
+
+color:white;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+/* =========================
+IMAGE MODAL
+========================= */
+
+.image-modal{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.8);
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+z-index:1000;
+
+}
+
+.image-modal img{
+
+max-width:90%;
+max-height:90%;
+
+border-radius:10px;
+
+}
+/* sections */
+
+.section{
+
+animation:fade 0.3s ease;
+
+}
+
+@keyframes fade{
+
+from{opacity:0}
+to{opacity:1}
+
+}
+
+/* table */
+
+.submission-table{
+
+width:100%;
+
+margin-top:20px;
+
+border-collapse:collapse;
+
+background:white;
+
+border-radius:10px;
+
+overflow:hidden;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+}
+
+.submission-table th,
+.submission-table td{
+
+padding:12px;
+
+border-bottom:1px solid #eee;
+
+text-align:left;
+
+}
+
+.submission-table th{
+
+background:#27ae60;
+
+color:white;
+
+}
+/* =========================
+/* =========================
+CHART CONTAINER
+========================= */
+
+.chart-container{
+
+width:700px;        /* medium width */
+
+height:450px;       /* medium height */
+
+margin-top:30px;
+
+background:white;
+
+border-radius:12px;
+
+padding:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+/* make chart fill container */
+
+#analyticsChart{
+
+width:100% !important;
+
+height:100% !important;
+
+}
+/* center chart */
+
+#analyticsChart{
+
+width:100% !important;
+
+height:100% !important;
+
+}

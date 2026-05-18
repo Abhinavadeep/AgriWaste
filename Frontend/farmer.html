@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Farmer Dashboard</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="center-page">
+
+<script>
+
+// check login
+if(localStorage.getItem("farmerLoggedIn") !== "true"){
+window.location.href="farmer-login.html";
+}
+
+</script>
+
+<div class="main-card">
+
+<div class="icon">📤</div>
+
+<h1>Upload Waste</h1>
+
+<p id="farmerInfo"></p>
+
+<input type="file" id="imageInput">
+
+<button class="main-btn" onclick="uploadImage()">
+Upload Image
+</button>
+
+<div id="result"></div>
+
+<button class="main-btn" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<script>
+
+// show farmer phone on dashboard
+const phone = localStorage.getItem("currentFarmer");
+document.getElementById("farmerInfo").innerHTML =
+"Logged in as: " + phone;
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

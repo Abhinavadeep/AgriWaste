@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body onload="loadSubmissions();loadAnalytics()">
+
+<script>
+if(localStorage.getItem("adminLoggedIn") !== "true"){
+window.location.href = "admin-login.html";
+}
+</script>
+
+<div class="sidebar">
+
+<h2>🌱 AgriWaste AI</h2>
+<hr>
+
+<ul>
+<li onclick="showSection('dashboard')">🏠 Dashboard</li>
+<li onclick="showSection('submissions')">📦 Submissions</li>
+<li onclick="showSection('analytics')">📊 Analytics</li>
+<li onclick="showSection('settings')">⚙ Settings</li>
+</ul>
+
+</div>
+
+<div class="dashboard-content">
+
+<div id="dashboard" class="section">
+<h1>Dashboard</h1>
+<div id="adminData" class="admin-grid"></div>
+</div>
+
+<div id="submissions" class="section" style="display:none">
+<h1>Waste Submissions</h1>
+
+<table class="submission-table">
+<thead>
+<tr>
+<th>Farmer</th>
+<th>Waste Type</th>
+<th>Contact</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody id="submissionList"></tbody>
+</table>
+
+</div>
+
+<div id="analytics" class="section" style="display:none">
+<h1>Waste Analytics</h1>
+
+<select id="graphType" onchange="loadAnalytics()">
+<option value="bar">Bar Chart</option>
+<option value="pie">Pie Chart</option>
+</select>
+
+<div class="chart-container">
+<canvas id="analyticsChart"></canvas>
+</div>
+
+</div>
+
+<div id="settings" class="section" style="display:none">
+<h1>Settings</h1>
+<button class="main-btn" onclick="adminLogout()">Logout</button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
